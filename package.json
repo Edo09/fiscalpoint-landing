@@ -6,11 +6,14 @@
   "description": "Landing page de FiscalPoint — facturación electrónica e-CF / DGII",
   "scripts": {
     "posts": "node scripts/build-posts.mjs",
-    "predev": "node scripts/build-posts.mjs",
+    "clients": "node scripts/build-clients.mjs",
+    "test": "node --test scripts/client-tile.test.mjs",
+    "predev": "node scripts/build-posts.mjs && node scripts/build-clients.mjs",
     "dev": "vite",
     "optimize:img": "node scripts/optimize-images.mjs",
-    "build": "npm run posts && tsc -b && npm run optimize:img && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "build:client": "npm run posts && tsc -b && vite build",
+    "build": "npm run posts && npm run clients && tsc -b && npm run optimize:img && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:client": "npm run posts && npm run clients && tsc -b && vite build",
+    "verify": "npm run posts && npm run clients && tsc --noEmit -p tsconfig.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

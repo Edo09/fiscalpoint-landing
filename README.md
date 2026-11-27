@@ -77,3 +77,25 @@ propio `<title>`, meta, canonical, Open Graph y JSON-LD (`BlogPosting` +
 `draft: true` excluye el post del build, del sitemap y del RSS. El contenido y
 las portadas se generan a `src/content/posts.generated.ts` y `public/assets/blog/`
 (ambos ignorados por git; se regeneran en cada build).
+
+## Clientes (carrusel)
+
+La sección "Nuestros clientes" muestra los logos de `CLIENTES` (`src/data.ts`) en un
+carrusel que se desplaza solo. Se pausa con el mouse, con el teclado o con el botón
+"Pausar"; si el visitante pide "reducir movimiento" queda quieto y se puede deslizar.
+
+**Agregar un cliente:**
+
+1. Guarda el logo en `assets-src/clients/` con nombre en minúsculas y guiones (el
+   *slug*): `mi-cliente.png` (también `.jpg`, `.jpeg` o `.webp`). Si ya es una imagen
+   terminada de proporción 2:1 (por ejemplo un banner oscuro), llámala
+   `mi-cliente.tile.jpg` y llenará todo el recuadro.
+2. Agrega una línea a `CLIENTES` en `src/data.ts`:
+   `{ name: 'Mi Cliente', logo: 'mi-cliente' }`. Si el slug no existe, TypeScript falla
+   al compilar.
+3. `npm run dev` o `npm run build` regenera los recuadros (WebP 600×300, con el hash en
+   el nombre) en `public/assets/clients/`, carpeta generada e ignorada por git. Para
+   reemplazar un logo, sobrescribe su archivo en `assets-src/clients/`: el hash nuevo
+   evita que se quede en caché.
+
+`npm test` corre las pruebas del generador de recuadros (`scripts/client-tile.test.mjs`).

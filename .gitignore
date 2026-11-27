@@ -9,3 +9,5 @@ dist-ssr
 # Generated at build (npm run posts / build)
 src/content/posts.generated.ts
 public/assets/blog/
+src/content/clients.generated.ts
+public/assets/clients/

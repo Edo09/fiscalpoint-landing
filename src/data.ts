@@ -1,5 +1,7 @@
 // Datos de contacto y contenido de la landing de FiscalPoint
 
+import type { ClientSlug } from './content/clients.generated'
+
 export const APP_URL = 'https://app.fiscalpoint.com.do/'
 export const INSTAGRAM_URL = ''
 export const WHATSAPP_URL = 'https://wa.me/18494011017'
@@ -99,4 +101,20 @@ export const FAQS: Faq[] = [
     q: '¿Qué incluye el soporte?',
     a: 'Asistencia ante rechazos, errores o consultas de la DGII, apoyo a usuarios administrativos y contables, y mantenimiento de la plataforma con ajustes operativos.',
   },
+]
+
+export interface Cliente {
+  /** Business name; also the logo's alt text ("Logo de <name>"). */
+  name: string
+  /** File name of the master in assets-src/clients, without extension or ".tile". */
+  logo: ClientSlug
+}
+
+export const CLIENTES: Cliente[] = [
+  { name: 'Gratex, taller de impresión', logo: 'gratex' },
+  { name: 'GGTech Solutions', logo: 'ggtech-solutions' },
+  { name: 'Nuevas Ideas Noticias RD', logo: 'nuevas-ideas-noticias-rd' },
+  { name: 'Ferreherramientas Ventura', logo: 'ferreherramientas-ventura' },
+  { name: 'Distribuidora Ann y Casa Material Gastable', logo: 'distribuidora-ann-casa-material-gastable' },
+  { name: 'Ferretería Q&F Variedades', logo: 'ferreteria-qf-variedades' },
 ]
