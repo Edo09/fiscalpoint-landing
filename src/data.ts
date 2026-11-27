@@ -86,6 +86,10 @@ export const FAQS: Faq[] = [
     a: 'El e-CF (Comprobante Fiscal Electrónico) es la versión digital y firmada de tus comprobantes ante la DGII. La facturación electrónica es obligatoria de forma escalonada en República Dominicana, y FiscalPoint te prepara para cumplir.',
   },
   {
+    q: '¿Hay un límite de e-CF que pueda emitir?',
+    a: 'No. Con una sola suscripción mensual (Web App o Integración API) emites todos los e-CF que tu negocio necesite, sin topes por plan.',
+  },
+  {
     q: '¿Cuánto tarda la certificación con la DGII?',
     a: 'Depende del estado de tu certificado digital y de la rapidez con que entregues la información requerida. Con los datos completos, el proceso de fases de prueba suele avanzar en pocos días hábiles.',
   },

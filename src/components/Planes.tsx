@@ -1,4 +1,5 @@
 import { WHATSAPP_URL } from '../data'
+import { InfinityIcon } from './icons'
 
 export default function Planes() {
   return (
@@ -32,6 +33,7 @@ export default function Planes() {
               <span className="plan-amount num">RD$ 2,000</span>
               <span className="plan-period">/ mes</span>
             </div>
+            <span className="plan-chip"><span className="inf-ic"><InfinityIcon size={14} /></span>e-CF ilimitados</span>
             <a className="btn btn-primary plan-cta" href={WHATSAPP_URL} target="_blank" rel="noopener">
               Empezar ahora
             </a>
@@ -45,6 +47,7 @@ export default function Planes() {
               <span className="plan-amount num">RD$ 1,500</span>
               <span className="plan-period">/ mes</span>
             </div>
+            <span className="plan-chip"><span className="inf-ic"><InfinityIcon size={14} /></span>e-CF ilimitados</span>
             <a className="btn btn-ghost plan-cta" href="#contacto">Conectar mi sistema</a>
           </div>
         </div>
