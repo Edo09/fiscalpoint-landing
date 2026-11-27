@@ -1,5 +1,6 @@
 import Shell from '../components/Shell'
 import Hero from '../components/Hero'
+import Clientes from '../components/Clientes'
 import Novedades from '../components/Novedades'
 import Modalidades from '../components/Modalidades'
 import Proceso from '../components/Proceso'
@@ -13,6 +14,7 @@ export default function Landing() {
   return (
     <Shell>
       <Hero />
+      <Clientes />
       <Novedades />
       <Modalidades />
       <Proceso />

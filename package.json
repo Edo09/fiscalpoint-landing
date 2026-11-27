@@ -13,7 +13,7 @@
     "optimize:img": "node scripts/optimize-images.mjs",
     "build": "npm run posts && npm run clients && tsc -b && npm run optimize:img && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:client": "npm run posts && npm run clients && tsc -b && vite build",
-    "verify": "npm run posts && npm run clients && tsc --noEmit -p tsconfig.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "verify": "npm run posts && npm run clients && tsc --noEmit -p tsconfig.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-landing.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -146,3 +146,28 @@ export function Mail({ size = 24, color = 'currentColor', ...props }: IconProps 
     </svg>
   )
 }
+
+export function InfinityIcon({ size = 24, color = 'currentColor', ...props }: IconProps & { color?: string }) {
+  return (
+    <svg {...base({ size, ...props })} {...strokeProps} stroke={color} strokeWidth={2.3}>
+      <path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8" />
+    </svg>
+  )
+}
+
+export function PauseIcon({ size = 24, color = 'currentColor', ...props }: IconProps & { color?: string }) {
+  return (
+    <svg {...base({ size, ...props })} fill={color}>
+      <rect x="6" y="5" width="4" height="14" rx="1" />
+      <rect x="14" y="5" width="4" height="14" rx="1" />
+    </svg>
+  )
+}
+
+export function PlayIcon({ size = 24, color = 'currentColor', ...props }: IconProps & { color?: string }) {
+  return (
+    <svg {...base({ size, ...props })} fill={color}>
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  )
+}
