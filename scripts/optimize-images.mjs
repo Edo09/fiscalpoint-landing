@@ -1,17 +1,17 @@
 // Generates optimized, correctly-sized brand assets + favicon set from the
-// large source PNGs in public/assets. Run automatically before `vite build`
+// source artwork in assets-src. Run automatically before `vite build`
 // (see package.json) and committed so the repo always ships small images.
 //
 // Source images (kept out of public/ so the heavy originals never ship):
-//   assets-src/fp-icon.png   1536x1024  cloud + document mark (transparent)
-//   assets-src/fp-logo.png   1536x1024  mark + "FISCALPOINT" wordmark
+//   assets-src/fp-icon.svg / fp-icon-small.svg   invoice mark
+//   assets-src/fp-logo.svg   compact horizontal lockup
 //   assets-src/fp-dashboard.png 1348x595 app screenshot
 //   assets-src/fp-pos-venta.png / fp-pos-cobro.png  ~1910x910 POS screenshots
 //
-// Nothing here changes the design — it only produces smaller renditions that
-// look identical at their real display sizes.
+// The logo sources are a compact vector adaptation of the supplied reference.
 
 import sharp from 'sharp'
+import { copyFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -21,17 +21,20 @@ const pub = join(root, 'public')
 const assets = join(pub, 'assets')
 const src = join(root, 'assets-src')
 
-const ICON = join(src, 'fp-icon.png')
-const LOGO = join(src, 'fp-logo.png')
+const ICON = join(src, 'fp-icon.svg')
+const SMALL_ICON = join(src, 'fp-icon-small.svg')
+const LOGO = join(src, 'fp-logo.svg')
 const DASH = join(src, 'fp-dashboard.png')
 
 const WHITE = { r: 255, g: 255, b: 255, alpha: 1 }
+const OG_BACKGROUND = { r: 247, g: 245, b: 241, alpha: 1 }
 
 async function run() {
-  // ---- Favicon set (from the cloud+document mark) -----------------------
+  // ---- Favicon set --------------------------------------------------------
+  await copyFile(SMALL_ICON, join(pub, 'favicon.svg'))
   // 48/96 are what Google needs for the search-result favicon (square, >=48px).
-  for (const size of [16, 32, 48, 96]) {
-    await sharp(ICON)
+  for (const [size, source] of [[16, SMALL_ICON], [32, SMALL_ICON], [48, ICON], [96, ICON]]) {
+    await sharp(source)
       .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png({ compressionLevel: 9 })
       .toFile(join(pub, `favicon-${size}.png`))
@@ -78,15 +81,11 @@ async function run() {
     .toFile(join(pub, 'apple-touch-icon.png'))
 
   // ---- Nav / footer logo --------------------------------------------------
-  // .trim() strips the transparent padding baked into the source so the mark
-  // fills its box → looks bigger at the same display size (slim navbar stays slim).
   await sharp(ICON)
-    .trim()
     .resize(160, 160, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png({ compressionLevel: 9 })
     .toFile(join(assets, 'fp-icon-160.png'))
   await sharp(ICON)
-    .trim()
     .resize(160, 160, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .webp({ quality: 90 })
     .toFile(join(assets, 'fp-icon-160.webp'))
@@ -95,10 +94,11 @@ async function run() {
   const ogW = 1200
   const ogH = 630
   const logoOnOg = await sharp(LOGO)
-    .resize(760, null, { fit: 'inside' })
+    .resize(880, null, { fit: 'inside' })
+    .png()
     .toBuffer()
   await sharp({
-    create: { width: ogW, height: ogH, channels: 4, background: WHITE },
+    create: { width: ogW, height: ogH, channels: 4, background: OG_BACKGROUND },
   })
     .composite([{ input: logoOnOg, gravity: 'center' }])
     .png({ compressionLevel: 9 })

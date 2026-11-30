@@ -66,7 +66,8 @@ export default function Nav() {
         <Link to="/" className="nav-brand" aria-label="FiscalPoint — inicio">
           <img
             src="/assets/fp-icon-160.png"
-            alt="Logo de FiscalPoint, facturación electrónica e-CF"
+            alt=""
+            aria-hidden="true"
             className="nav-logo"
             width={60}
             height={60}

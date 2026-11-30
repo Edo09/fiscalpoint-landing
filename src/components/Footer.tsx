@@ -12,13 +12,14 @@ export default function Footer() {
           <Link to="/" className="footer-brand" aria-label="FiscalPoint — inicio">
             <img
               src="/assets/fp-icon-160.png"
-              alt="Logo de FiscalPoint"
+              alt=""
+              aria-hidden="true"
               className="footer-logo"
               width={46}
               height={46}
               loading="lazy"
             />
-            <span className="brand-word" style={{ fontSize: 19 }}>Fiscal<b>Point</b></span>
+            <span className="brand-word footer-word">Fiscal<b>Point</b></span>
           </Link>
           <p className="footer-about">
             Facturación electrónica e-CF con cumplimiento DGII para empresas en República Dominicana.

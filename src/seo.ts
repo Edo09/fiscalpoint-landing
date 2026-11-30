@@ -209,7 +209,7 @@ function blogPostingLd(post: Post): JsonLdNode {
     publisher: {
       '@type': 'Organization',
       name: SITE_NAME,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/fp-icon-160.png` },
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/fp-logo.svg` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': post.canonical },
     articleSection: post.category,
