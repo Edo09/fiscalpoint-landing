@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { WhatsAppIcon, Phone, Mail, Check } from './icons'
+import { WhatsAppIcon } from './icons'
 import { WHATSAPP_URL, PHONE_TEL, EMAIL, PHONE_DISPLAY, CONTACT_NAME } from '../data'
 
 // FormSubmit delivers submissions to EMAIL with no backend.
@@ -13,10 +13,9 @@ function ContactForm() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const form = e.currentTarget
-    const data = new FormData(form)
+    const data = new FormData(e.currentTarget)
 
-    // Honeypot: bots fill hidden field → pretend success, send nothing.
+    // Honeypot: bots fill the hidden field → pretend success, send nothing.
     if (data.get('_honey')) {
       setStatus('sent')
       return
@@ -36,151 +35,73 @@ function ContactForm() {
     }
   }
 
-  if (status === 'sent') {
-    return (
-      <div className="form-card">
-        <div className="sent">
-          <span className="sent-icon">
-            <Check size={34} color="var(--success)" />
-          </span>
-          <h3 style={{ fontSize: 21, fontWeight: 700, marginBottom: 8 }}>¡Solicitud enviada!</h3>
-          <p>
-            Gracias por tu interés. Te contactaremos muy pronto para coordinar tu demo. ¿Tienes prisa?
-            Escríbenos por WhatsApp.
-          </p>
-          <a
-            className="btn btn-primary"
-            style={{ marginTop: 20, padding: '11px 20px', fontSize: 14.5 }}
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+  return (
+    <div aria-live="polite">
+      {status === 'sent' ? (
+        <div className="form form-ok">
+          <h3>Listo.</h3>
+          <p>Recibimos tus datos y te escribimos pronto. ¿Tienes prisa? Escríbenos por WhatsApp.</p>
+          <a className="btn-solid" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={20} />
             Abrir WhatsApp
           </a>
         </div>
-      </div>
-    )
-  }
+      ) : (
+        <form className="form" onSubmit={handleSubmit}>
+          <h3>O déjanos tus datos</h3>
 
-  return (
-    <div className="form-card">
-      <form onSubmit={handleSubmit}>
-        <h3 style={{ fontSize: 19, fontWeight: 650, marginBottom: 4 }}>Solicitar demo</h3>
-        <p style={{ fontSize: 13.5, color: 'var(--text-2)', marginBottom: 20 }}>
-          Déjanos tus datos y te contactamos.
-        </p>
+          {/* FormSubmit config */}
+          <input type="hidden" name="_subject" value="Nueva solicitud de demo · FiscalPoint" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          {/* Honeypot: hidden from humans, catches bots */}
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
 
-        {/* FormSubmit config */}
-        <input type="hidden" name="_subject" value="Nueva solicitud de demo · FiscalPoint" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        {/* Honeypot: hidden from humans, catches bots */}
-        <input
-          type="text"
-          name="_honey"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
-        />
-
-        <div className="form-fields">
-          <div className="form-row">
-            <label>
-              <span className="field-label">Nombre</span>
-              <input className="input" required type="text" name="nombre" autoComplete="name" placeholder="Tu nombre" />
-            </label>
-            <label>
-              <span className="field-label">Empresa</span>
-              <input className="input" type="text" name="empresa" autoComplete="organization" placeholder="Tu empresa" />
-            </label>
-          </div>
-          <div className="form-row">
-            <label>
-              <span className="field-label">RNC</span>
-              <input className="input" type="text" name="rnc" inputMode="numeric" placeholder="1-31-xxxxx-x" />
-            </label>
-            <label>
-              <span className="field-label">Teléfono</span>
-              <input className="input" type="tel" name="telefono" autoComplete="tel" inputMode="tel" placeholder="809-000-0000" />
-            </label>
-          </div>
-          <label>
-            <span className="field-label">Correo</span>
-            <input className="input" required type="email" name="correo" autoComplete="email" inputMode="email" placeholder="tucorreo@empresa.do" />
+          <label className="field">
+            <span>Nombre</span>
+            <input required type="text" name="nombre" autoComplete="name" />
           </label>
-          <label>
-            <span className="field-label">¿Qué modalidad te interesa?</span>
-            <select className="input" name="modalidad" aria-label="¿Qué modalidad te interesa?">
-              <option>FiscalPoint Web App</option>
-              <option>FiscalPoint POS</option>
-              <option>Integración API</option>
-              <option>No estoy seguro / quiero orientación</option>
-            </select>
+          <label className="field">
+            <span>Teléfono o WhatsApp</span>
+            <input required type="tel" name="telefono" autoComplete="tel" inputMode="tel" />
           </label>
+          <label className="field">
+            <span>Correo <small>(opcional)</small></span>
+            <input type="email" name="correo" autoComplete="email" inputMode="email" />
+          </label>
+
           {status === 'error' && (
-            <p role="alert" style={{ fontSize: 13, color: 'var(--danger)', margin: 0 }}>
+            <p role="alert" className="form-error">
               No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.
             </p>
           )}
-          <button
-            className="btn btn-primary btn-block"
-            type="submit"
-            disabled={status === 'sending'}
-            aria-busy={status === 'sending'}
-          >
-            {status === 'sending' ? 'Enviando…' : 'Solicitar demo'}
+          <button className="btn-solid" type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+            {status === 'sending' ? 'Enviando…' : 'Enviar'}
           </button>
-        </div>
-      </form>
+        </form>
+      )}
     </div>
   )
 }
 
 export default function Contacto() {
   return (
-    <section id="contacto" className="band-sand">
-      <div className="container section">
-        <div className="contact-grid">
-          <div>
-            <span className="eyebrow">Hablemos</span>
-            <h2 className="req-title">Agenda una evaluación de 30 minutos</h2>
-            <p className="req-lead">
-              Confirmamos modalidad, estado de tu certificado digital, datos disponibles y fecha objetivo
-              de certificación. Sin compromiso.
-            </p>
-            <div className="contact-channels">
-              <a className="channel" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                <span className="channel-icon" style={{ background: 'var(--success-soft)' }}>
-                  <WhatsAppIcon size={22} />
-                </span>
-                <span>
-                  <small>WhatsApp</small>
-                  <strong>{PHONE_DISPLAY}</strong>
-                </span>
-              </a>
-              <a className="channel" href={PHONE_TEL}>
-                <span className="channel-icon" style={{ background: 'var(--accent-soft)' }}>
-                  <Phone size={20} color="var(--accent)" />
-                </span>
-                <span>
-                  <small>Teléfono · {CONTACT_NAME}</small>
-                  <strong>{PHONE_DISPLAY}</strong>
-                </span>
-              </a>
-              <a className="channel" href={`mailto:${EMAIL}`}>
-                <span className="channel-icon" style={{ background: 'var(--accent-soft)' }}>
-                  <Mail size={20} color="var(--accent)" />
-                </span>
-                <span>
-                  <small>Correo</small>
-                  <strong>{EMAIL}</strong>
-                </span>
-              </a>
-            </div>
+    <section id="contacto" className="contact" aria-labelledby="contacto-title">
+      <div className="wrap contact-grid">
+        <div className="contact-copy">
+          <h2 id="contacto-title" className="display display-2">Agenda una evaluación de 30 minutos.</h2>
+          <p>Sin compromiso.</p>
+          <a className="btn-teal" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={20} />
+            Escríbenos por WhatsApp
+          </a>
+          <div className="contact-lines">
+            <span>{`Llama a ${CONTACT_NAME}`}</span>
+            <a className="contact-phone" href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+            <a className="contact-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
-          <ContactForm />
         </div>
+        <ContactForm />
       </div>
     </section>
   )

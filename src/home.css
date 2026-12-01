@@ -1,0 +1,157 @@
+/* ============================================================
+   Home — papel blanco, tinta navy y un solo campo turquesa.
+   Bloques: hero, clients, pos, prices (el recibo), steps, faq, contact.
+   Header y footer son del sitio entero y viven en styles.css.
+   ============================================================ */
+
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+@media (max-width: 600px) { .wrap { width: calc(100% - 40px); } }
+
+/* Una sola columna por defecto: minmax(0, 1fr) evita que el contenido ensanche la pista */
+.hero-grid, .pos-grid, .prices-grid, .contact-grid, .split { grid-template-columns: minmax(0, 1fr); }
+
+/* Titulares: Libre Franklin 800, apretada */
+.display { margin: 0; color: var(--navy); font-weight: 800; letter-spacing: -0.024em; line-height: 1.02; text-wrap: balance; }
+.nw { white-space: nowrap; }
+.display-2 { font-size: clamp(2.125rem, 4vw, 3.25rem); }
+.lead { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; color: var(--ink-2); max-width: 31em; }
+
+/* Botones y enlaces */
+.btn-solid, .btn-teal { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border: 0; border-radius: 6px; font-family: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; transition: background .15s; }
+.btn-solid { background: var(--navy); color: #fff; }
+.btn-solid:hover { background: #0d1833; }
+.btn-teal { background: var(--turquoise); color: var(--navy); }
+.btn-teal:hover { background: #3cc6d1; }
+.link { font-weight: 600; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: var(--turquoise); }
+.link:hover { text-decoration-color: var(--navy); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+
+/* ---- Hero ---- */
+.hero { --focus: #fff; overflow: clip; padding-block: clamp(36px, 6vw, 80px) clamp(48px, 7vw, 88px); background: var(--royal); color: #fff; }
+.hero-grid { display: grid; gap: 44px; align-items: center; }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1; letter-spacing: -0.028em; color: #fff; }
+.hero .lead { margin-top: 24px; color: var(--on-royal-2); }
+.hero .link { color: #fff; }
+.hero .link:hover { text-decoration-color: #fff; }
+/* El panel es una hoja con su hoja de atrás asomando, como en el logo y en la app: contorno navy y una sombra dura, sin desenfoque */
+.hero-shot { --lift: clamp(6px, 1.2vw, 12px); min-width: 0; margin: 0; }
+.hero-shot img { display: block; width: 100%; height: auto; border: 2px solid var(--navy); border-radius: 10px; box-shadow: calc(var(--lift) * -1) var(--lift) 0 var(--slate); }
+@media (min-width: 1180px) {
+  .hero-grid { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); column-gap: 56px; }
+  /* El panel se muestra a tamaño real (1280 de imagen más 2px de contorno) y el borde de la pantalla lo recorta por la derecha */
+  .hero-shot img { width: 1282px; max-width: none; border-right: 0; border-radius: 10px 0 0 10px; }
+}
+/* En pantallas enormes el panel cabe entero: vuelve a cerrar el borde */
+@media (min-width: 2640px) {
+  .hero-shot img { width: 1284px; border-right: 2px solid var(--navy); border-radius: 10px; }
+}
+
+/* ---- Clientes ---- */
+.clients { padding-block: clamp(44px, 6vw, 72px) clamp(56px, 8vw, 96px); background: #fff; }
+.clients h2 { margin-bottom: 20px; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2); }
+.clients-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.clients-grid li { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.clients-grid img { display: block; width: 100%; height: auto; }
+@media (min-width: 600px) { .clients-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .clients-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; } }
+
+/* ---- POS ---- */
+.pos { padding-block: var(--section-pad); background: var(--mist); }
+.anchor { display: block; height: 0; scroll-margin-top: 76px; }
+.pos-grid { display: grid; gap: 40px; align-items: center; }
+/* La imagen es el diálogo de cobro sobre fondo transparente, con su propio contorno y su hoja de atrás */
+.pos-shot { width: min(100%, 30rem); margin: 0; justify-self: center; }
+.pos-shot img { display: block; width: 100%; height: auto; }
+.pos-copy p { margin-top: 20px; font-size: 1.1875rem; line-height: 1.5; color: var(--ink-2); max-width: 24em; }
+.pos-copy .btn-solid { margin-top: 30px; }
+@media (min-width: 900px) {
+  .pos-grid { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: 80px; }
+  .pos-shot { justify-self: start; }
+}
+
+/* ---- Precios: la lista de precios es un recibo, con el borde rasgado del logo ---- */
+.prices { padding-block: var(--section-pad); background: var(--aqua); color: var(--navy); }
+.prices-grid { display: grid; gap: 56px; align-items: center; }
+.prices-copy p { margin-top: 20px; font-size: 1.1875rem; font-weight: 500; line-height: 1.5; max-width: 20em; }
+.prices-copy .btn-solid { margin-top: 32px; }
+
+.receipt { position: relative; width: 100%; max-width: 31rem; margin-bottom: 12px; padding: 28px clamp(22px, 4vw, 38px) 34px; justify-self: center; background: #fff; color: var(--navy); }
+.receipt::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 0h24L12 12z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 50% 0 / 24px 12px; }
+.receipt-brand { display: flex; align-items: center; gap: 6px; padding-bottom: 18px; border-bottom: 2px solid var(--navy); }
+.receipt-brand img { display: block; width: 40px; height: 40px; }
+.receipt-brand .brand-word { font-size: 1.375rem; }
+.line { display: grid; grid-template-columns: auto minmax(12px, 1fr) auto; align-items: baseline; column-gap: 10px; padding-top: 24px; }
+.line-name { font-size: 1.1875rem; font-weight: 700; }
+.line-dots { align-self: end; margin-bottom: .3em; border-bottom: 2px dotted rgba(22, 36, 74, .5); }
+.line-price { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.015em; }
+.line-price small { margin-left: 5px; font-size: .9375rem; font-weight: 500; color: var(--ink-2); }
+.line-note { grid-column: 1 / -1; margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: var(--ink-2); }
+.receipt-sep { margin-top: 28px; padding-top: 18px; border-top: 2px dashed rgba(22, 36, 74, .28); font-size: .9375rem; color: var(--ink-2); }
+.receipt-sep + .line { padding-top: 14px; }
+.receipt-foot { margin-top: 28px; padding-top: 18px; border-top: 2px solid var(--navy); font-size: 1.125rem; font-weight: 700; }
+@media (min-width: 900px) {
+  .prices-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); gap: 72px; }
+  .receipt { justify-self: end; }
+}
+/* Pantallas angostas: sin puntos guía, el "/ mes" va debajo del monto */
+@media (max-width: 479px) {
+  .receipt { padding: 24px 20px 30px; }
+  .line { grid-template-columns: minmax(0, 1fr) auto; }
+  .line-name { font-size: 1.0625rem; }
+  .line-dots { display: none; }
+  .price { font-size: 1.375rem; }
+  .line-price small { display: block; margin: 0; font-size: .8125rem; }
+}
+
+/* ---- Pasos y preguntas: título a la izquierda, lista a la derecha ---- */
+.split { display: grid; gap: 28px 72px; padding-block: var(--section-pad); }
+@media (min-width: 900px) {
+  .split { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); }
+  .split > h2 { position: sticky; top: 108px; align-self: start; }
+}
+
+.steps { background: #fff; }
+.steps-list { margin: 0; padding: 0; border-top: 2px solid var(--navy); list-style: none; counter-reset: step; }
+.steps-list li { display: grid; grid-template-columns: clamp(3.25rem, 9vw, 4.75rem) minmax(0, 1fr); padding: 26px 0 28px; border-bottom: 1px solid var(--line); counter-increment: step; }
+.steps-list li::before { content: counter(step); grid-row: 1 / span 2; font-size: clamp(2.25rem, 5vw, 3.25rem); font-weight: 800; line-height: .95; letter-spacing: -0.04em; color: var(--navy); }
+.steps-list h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.005em; color: var(--navy); }
+.steps-list p { margin-top: 4px; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
+.steps-need { margin-top: 28px; max-width: 34em; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); scroll-margin-top: 96px; }
+
+.faq { border-top: 1px solid var(--line); background: #fff; }
+.qa-list { border-top: 2px solid var(--navy); }
+.qa { border-bottom: 1px solid var(--line); }
+.qa summary { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 22px 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; color: var(--navy); cursor: pointer; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; flex: none; font-size: 1.75rem; font-weight: 400; line-height: 1; }
+.qa[open] summary::after { content: "\2212"; }
+.qa p { max-width: 40em; padding: 0 3rem 26px 0; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-2); }
+
+/* ---- Contacto ---- */
+.contact { --focus: #fff; padding-block: var(--section-pad); background: var(--royal); color: #fff; }
+.contact-grid { display: grid; gap: 52px; align-items: start; }
+.contact .display { color: #fff; }
+.contact-copy > p { margin-top: 18px; font-size: 1.1875rem; line-height: 1.5; color: var(--on-royal-2); }
+.contact-copy .btn-teal { margin-top: 30px; }
+.contact-lines { display: grid; gap: 6px; margin-top: 40px; }
+.contact-lines span { font-size: 1rem; color: var(--on-royal-2); }
+.contact-phone { font-size: clamp(1.875rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+.contact-mail { margin-top: 10px; font-size: 1.125rem; color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: rgba(255, 255, 255, .4); overflow-wrap: anywhere; }
+.contact-mail:hover { text-decoration-color: var(--turquoise); }
+@media (min-width: 900px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 80px; }
+}
+
+.form { display: grid; gap: 18px; padding: clamp(24px, 4vw, 36px); border-radius: 12px; background: #fff; color: var(--navy); --focus: var(--navy); }
+.form h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); }
+.field { display: grid; gap: 6px; }
+.field span { font-size: .9375rem; font-weight: 600; }
+.field small { font-weight: 400; color: var(--ink-2); }
+.field input { width: 100%; height: 52px; padding: 0 14px; font: inherit; font-size: 1.0625rem; color: var(--navy); background: #fff; border: 1.5px solid #7a8b9c; border-radius: 6px; }
+.field input:focus { border-color: var(--navy); }
+.form .btn-solid { width: 100%; }
+.form-error { font-size: .9375rem; color: #b42318; }
+.form-ok { display: grid; gap: 14px; }
+.form-ok p { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

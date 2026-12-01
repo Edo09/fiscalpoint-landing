@@ -41,10 +41,11 @@ fiscalpoint-app/
 ├─ assets-src/           Imágenes originales (fuente para optimize:img; no se publican)
 ├─ public/assets/        Logo e imágenes optimizadas (generadas) servidas al cliente
 ├─ src/
-│  ├─ components/        Una sección por archivo (Nav, Hero, Planes, …)
+│  ├─ components/        Una sección por archivo (Hero, Clientes, Pos, Precios, Pasos, Faq, Contacto) + Nav y Footer
 │  │  └─ icons.tsx       Íconos SVG (Lucide-style) tipados
 │  ├─ data.ts            Contenido y datos de contacto (un solo lugar)
-│  ├─ styles.css         Tokens del sistema de diseño Fiscalo + estilos
+│  ├─ styles.css         Tokens, base, header/footer y blog
+│  ├─ home.css           Estilos de la home (docs/design-system.md)
 │  ├─ App.tsx            Composición de la página
 │  └─ main.tsx           Punto de entrada
 └─ index.html
@@ -52,8 +53,8 @@ fiscalpoint-app/
 
 ## Personalizar
 
-- **Contenido / contacto:** edita `src/data.ts` (WhatsApp, teléfono, correo, planes, FAQ, testimonios).
-- **Colores y tipografía:** variables CSS en `:root` dentro de `src/styles.css` (tokens del sistema Fiscalo).
+- **Contenido / contacto:** edita `src/data.ts` (WhatsApp, teléfono, correo, pasos, FAQ, clientes). Los precios están en `src/components/Precios.tsx`.
+- **Colores y tipografía:** variables CSS en `:root` dentro de `src/styles.css`. La letra es Libre Franklin (`@fontsource-variable/libre-franklin`). Guía de diseño en `docs/design-system.md`.
 - **Imágenes:** reemplaza los archivos en `public/assets/`.
 - **Formulario de demo:** `src/components/Contacto.tsx` → `handleSubmit` (conéctalo a tu backend o servicio de correo).
 
@@ -78,11 +79,10 @@ propio `<title>`, meta, canonical, Open Graph y JSON-LD (`BlogPosting` +
 las portadas se generan a `src/content/posts.generated.ts` y `public/assets/blog/`
 (ambos ignorados por git; se regeneran en cada build).
 
-## Clientes (carrusel)
+## Clientes
 
-La sección "Nuestros clientes" muestra los logos de `CLIENTES` (`src/data.ts`) en un
-carrusel que se desplaza solo. Se pausa con el mouse, con el teclado o con el botón
-"Pausar"; si el visitante pide "reducir movimiento" queda quieto y se puede deslizar.
+La sección "Ya facturan con FiscalPoint" muestra los logos de `CLIENTES` (`src/data.ts`)
+en una cuadrícula fija: 2 columnas en teléfono, 3 en tableta y 6 en escritorio.
 
 **Agregar un cliente:**
 

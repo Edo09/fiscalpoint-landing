@@ -13,32 +13,18 @@ export const CONTACT_NAME = 'Edwin García'
 export interface Step {
   title: string
   text: string
-  done?: boolean
 }
 
+/** Cómo empezar: los siete pasos del proceso, resumidos en cuatro. */
 export const STEPS: Step[] = [
-  { title: 'Evaluación inicial', text: 'Revisamos tu operación, tipos de e-CF, volumen y modalidad.' },
-  { title: 'Certificado digital', text: 'Configuramos y validamos tu firma electrónica.' },
-  { title: 'Certificación DGII', text: 'Fases de prueba, documentos requeridos y seguimiento.' },
-  { title: 'Configuración o API', text: 'FiscalPoint, usuarios y secuencias, o conexión de tu sistema.' },
-  { title: 'Migración', text: 'Carga de datos si reemplazas tu software actual.' },
-  { title: 'Pruebas y capacitación', text: 'Validación operativa con tu equipo administrativo y contable.' },
-  { title: 'Producción', text: 'Activamos tu ambiente e-CF con acompañamiento inicial.', done: true },
+  { title: 'Revisamos tu caso', text: 'Tipos de e-CF, volumen y modalidad.' },
+  { title: 'Te certificamos', text: 'Certificado digital y pruebas con la DGII.' },
+  { title: 'Lo dejamos listo', text: 'Configuración o API, migración de datos y capacitación.' },
+  { title: 'Empiezas a facturar', text: 'Producción con acompañamiento inicial.' },
 ]
 
-export interface Requisito {
-  title: string
-  text: string
-}
-
-export const REQUISITOS: Requisito[] = [
-  { title: 'Certificado digital', text: 'Firma digital vigente del contribuyente y su contraseña.' },
-  { title: 'Datos fiscales', text: 'RNC, razón social, dirección, contacto y actividad económica.' },
-  { title: 'Formato de factura', text: 'Tu layout actual para preparar la representación impresa.' },
-  { title: 'Información DGII', text: 'Datos, formularios y accesos del proceso de certificación.' },
-  { title: 'Secuencias e-CF', text: 'Tipos de comprobantes y autorizaciones de secuencias.' },
-  { title: 'Responsable', text: 'Persona de contacto para validar pruebas y decisiones.' },
-]
+/** Lo mínimo que hay que tener a la mano para arrancar. */
+export const NECESITAS = ['tu certificado digital', 'tus datos fiscales', 'el formato de tu factura']
 
 export interface Testimonio {
   stars: number

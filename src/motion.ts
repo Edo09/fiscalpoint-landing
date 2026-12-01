@@ -1,27 +1,10 @@
-import { useEffect, useLayoutEffect, type RefObject } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 
 // useLayoutEffect warns during renderToString; fall back to useEffect on the server.
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
-/** Blocks that fade/slide in as they scroll into view. */
-const REVEAL_SELECTOR = [
-  '.section-head',
-  '.grid-cards > .card',
-  '.grid-2-cards > .mode-card',
-  '.grid-steps > .step',
-  '.grid-plans > .plan',
-  '.req-grid > div:first-child',
-  '.req-card',
-  '.quote-card',
-  '.faq',
-  '.channel',
-  '.form-card',
-  '.announcement-copy',
-  '.pos-shot',
-  '.instagram-card',
-  '.cta-inner',
-  '.post-card',
-].join(',')
+/** Blocks that fade/slide in as they scroll into view (the blog's post cards). */
+const REVEAL_SELECTOR = '.post-card'
 
 export function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -67,38 +50,4 @@ export function useScrollReveal(key: unknown) {
       root.classList.remove('motion-ok')
     }
   }, [key])
-}
-
-/** Subtle 3D tilt that follows the pointer (mouse/trackpad only). */
-export function usePointerTilt(ref: RefObject<HTMLElement>, maxDeg = 5) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el || prefersReducedMotion()) return
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-
-    let frame = 0
-    const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect()
-      const x = (e.clientX - r.left) / r.width - 0.5
-      const y = (e.clientY - r.top) / r.height - 0.5
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        el.style.setProperty('--tilt-x', `${(-y * maxDeg).toFixed(2)}deg`)
-        el.style.setProperty('--tilt-y', `${(x * maxDeg).toFixed(2)}deg`)
-      })
-    }
-    const onLeave = () => {
-      cancelAnimationFrame(frame)
-      el.style.setProperty('--tilt-x', '0deg')
-      el.style.setProperty('--tilt-y', '0deg')
-    }
-
-    el.addEventListener('pointermove', onMove)
-    el.addEventListener('pointerleave', onLeave)
-    return () => {
-      cancelAnimationFrame(frame)
-      el.removeEventListener('pointermove', onMove)
-      el.removeEventListener('pointerleave', onLeave)
-    }
-  }, [ref, maxDeg])
 }

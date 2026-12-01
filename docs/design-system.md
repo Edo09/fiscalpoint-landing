@@ -1,176 +1,154 @@
-# FiscalPoint — Warm / Navy theme
+# FiscalPoint — design system
 
-Visual style of the landing page (2026-10), written so it can be merged into the
-main FiscalPoint / Fiscalo design system. The source of truth for every value
-below is the `:root` block in `src/styles.css`.
+How the home page looks and why (2026-11), plus the header and footer every page
+shares. Values live in the `:root` block of `src/styles.css`; the home blocks are in
+`src/home.css`. The blog and the 404 still use the earlier warm/blue theme (last section).
 
 ## Principles
 
-1. **Warm neutrals, not white.** Pages sit on "paper", alternate sections on
-   "sand", and only cards are pure white. White is a surface, never a page.
-2. **Navy is structure.** The brand navy (from the logo) anchors the page: hero,
-   one mid-page band, and the closing CTA. Never more than three navy bands per page.
-3. **Every color has one job.** If an element isn't clickable, it isn't blue.
+1. **Paper and ink.** White page, navy text. Cool `--mist` is the only other neutral.
+   No cream, no gradients, no glows, no soft shadows. The one hard shadow is the
+   screenshots' "sheet behind" (see Page).
+2. **One bold field.** The prices sit on a flat aqua band, printed as a receipt with
+   the torn edge from the logo. Everything else stays quiet. The blue hero keeps the
+   top of the page apart from the white header.
+3. **No decoration without a job.** No eyebrows, pills, icon tiles, card grids,
+   all-caps labels, arrows on links or scroll animations. Numbers appear only where the
+   content really is a sequence (the steps).
+4. **Few words.** One short sentence under a heading. Say what the product does, not
+   how good it is. Buttons say what happens: "Escríbenos por WhatsApp", "Pedir demo".
+5. **Every color has one job** (next table).
 
-| Color | Job | Examples |
+## Palette
+
+The logo has three colors. The page uses them like this:
+
+| Color | Hex | Job |
 |---|---|---|
-| Blue `--accent` | Actions and links only | Buttons, nav active state, links, focus ring, progress bar, featured-plan border |
-| Navy `--navy` | Structure and emphasis | Dark bands, requirement numbers, API mark |
-| Green `--success` | Compliance and success | Trust icons, check lists, "e-CF aceptado", final step, "Nuevo" tag, DGII seal |
-| Gold `--gold-*` | Highlights and section labels | Eyebrows, "Más popular" flag, Instagram tile |
-| Amber `--warning` | Warnings | "¿Vas a migrar datos?" note |
+| Navy `--navy` | `#16244a` | Text, buttons, rules |
+| Royal `--royal` | `#3a58a8` | The hero and the contact band. A lighter blue than the navy, so the big fields don't feel heavy |
+| Turquoise `--turquoise` | `#19b3c0` | The button on royal (hero, contact), link underlines, text selection |
+| Aqua `--aqua` | `#5fd6df` | The price band. Same hue as the turquoise but lighter, so navy text on it reads at 8.8:1 |
+| Gold `--gold-bright` | `#f0c46e` | The phone number on royal. The logo gold (`--gold`, `#c89b33`) is only 2.6:1 there. Nothing else |
+| White | `#ffffff` | The page, the receipt, the form |
+| Mist `--mist` | `#eef4f6` | The POS band. Comes from the logo's folded corner (`#dce8ec`) |
+| Ink 2 `--ink-2` | `#4a5878` | Secondary text |
+| Line `--line` | `#d3dfe4` | Hairlines and tile borders |
+| Slate `--slate` | `#a9c2ca` | The hard shadow behind the screenshots: the logo's back sheet (the app uses it too) |
 
-## Tokens
+Turquoise and gold are never text on light surfaces (2.5:1 on white). Text on the aqua
+band is navy; white text on turquoise fails (2.5:1), so the band was lightened instead.
 
 ```css
 :root {
-  /* Accent (blue) — actions only */
-  --accent: #2a6fdb;
-  --accent-hover: #2462c2;
-  --accent-active: #1f56ac;
-  --accent-soft: #eaf1fc;
-  --accent-soft-2: #dbe8fa;
-  --accent-text: #1f56ac;   /* use for blue text < 18px */
-  --on-accent: #ffffff;
-
-  /* Warm neutrals: paper (base) → sand (bands) → white (cards) */
-  --bg: #f7f5f1;
-  --bg-sand: #ede8e0;
-  --surface: #ffffff;
-  --surface-2: #fbfaf7;
-  --surface-hover: #f4f2ed;
-  --surface-active: #efece6;
-  --border: #e5e0d7;
-  --border-strong: #d3cdc2;
-  --ring: rgba(42, 111, 219, 0.32);
-
-  --text: #1a1d23;
-  --text-2: #525a66;
-  --text-3: #5f6671;
-
-  /* Brand navy */
   --navy: #16244a;
-  --navy-grad: linear-gradient(150deg, #121e3d 0%, #1b2d5c 55%, #133752 100%);
-  --on-navy: #ffffff;
-  --on-navy-2: #c4c9d3;      /* body text on navy */
-  --on-navy-accent: #9cc0ff; /* icons / numbers on navy */
-
-  /* Warm accent */
-  --gold: #c08a2e;
-  --gold-text: #8a5a0b;      /* gold text on light surfaces */
-  --gold-soft: #f7ead2;
-  --gold-bright: #f0c46e;    /* gold on navy, flag backgrounds */
-
-  /* Semantic */
-  --success: #1f8a5b;
-  --success-soft: #e6f4ec;
-  --success-bright: #4fd69c; /* green on navy */
-  --warning: #c47f12;
-  --warning-soft: #fbf1dd;
-  --danger: #d14343;
-  --danger-soft: #fce8e8;
-  --neutral-soft: #efebe4;
-
-  /* Radii */
-  --r-xs: 5px; --r-sm: 7px; --r-md: 9px; --r-lg: 13px; --r-xl: 18px; --r-full: 999px;
-
-  /* Shadows (navy-tinted) */
-  --sh-xs: 0 1px 2px rgba(22, 36, 74, 0.05);
-  --sh-sm: 0 1px 3px rgba(22, 36, 74, 0.07), 0 1px 2px rgba(22, 36, 74, 0.04);
-  --sh-md: 0 4px 12px rgba(22, 36, 74, 0.09), 0 2px 4px rgba(22, 36, 74, 0.04);
-  --sh-lg: 0 12px 32px rgba(22, 36, 74, 0.13), 0 4px 8px rgba(22, 36, 74, 0.05);
-
-  /* Motion */
-  --ease-out: cubic-bezier(.2, .7, .2, 1);
-  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-
-  /* Type */
-  --font-sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, system-ui, sans-serif;
-  --font-mono: "SF Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --turquoise: #19b3c0;
+  --aqua: #5fd6df;
+  --royal: #3a58a8;
+  --on-royal-2: #e3e9f7;     /* secondary text on royal */
+  --gold: #c89b33;           /* logo gold; the old --gold-text/-soft/-bright stay for the blog */
+  --mist: #eef4f6;
+  --line: #d3dfe4;
+  --ink-2: #4a5878;
+  --slate: #a9c2ca;          /* the sheet behind the screenshots */
+  --section-pad: clamp(64px, 9vw, 112px);
+  --font-sans: "Libre Franklin Variable", "Helvetica Neue", Helvetica, "Segoe UI", Arial, system-ui, sans-serif;
 }
 ```
 
-### What changed vs. the original Fiscalo light theme
+## Type
 
-| Token | Before | Now |
-|---|---|---|
-| `--bg` | `#eceef3` (cool grey) | `#f7f5f1` (paper) |
-| `--surface-2` / `-hover` / `-active` | cool greys | warm `#fbfaf7` / `#f4f2ed` / `#efece6` |
-| `--border` / `--border-strong` | `#e7e9ee` / `#d6dae1` | `#e5e0d7` / `#d3cdc2` |
-| `--text-2` / `--text-3` | `#5a626e` / `#899099` | `#525a66` / `#5f6671` (AA fix) |
-| `--neutral-soft` | `#eef0f3` | `#efebe4` |
-| Shadows | `rgba(16,24,40,…)` | `rgba(22,36,74,…)` (navy-tinted) |
-| New | — | `--bg-sand`, `--navy*`, `--on-navy*`, `--gold*`, `--success-bright`, `--ease-*` |
+One family: **Libre Franklin** (variable weight, self-hosted through
+`@fontsource-variable/libre-franklin`, 29 KB for Latin). It is the face of forms and
+receipts, which is what this product prints.
 
-Blue accent, radii and fonts are unchanged.
+| Role | Setting |
+|---|---|
+| Hero title | 800, `clamp(2.5rem, 5.6vw, 4.25rem)`, line-height 1, tracking −0.028em |
+| Section title | 800, `clamp(2.125rem, 4vw, 3.25rem)`, line-height 1.02, tracking −0.024em |
+| Lead | 400, `clamp(1.125rem, 1.6vw, 1.3125rem)`, `--ink-2` |
+| Body, list text | 400, 1.0625–1.1875rem, `--ink-2` |
+| Buttons, FAQ questions | 600–700, no tracking |
+| Prices | 800, tabular figures |
 
-## Contrast (WCAG 2.2)
+Headlines use `text-wrap: balance`. Keep "e-CF" in a `.nw` span so it never breaks at
+the hyphen.
 
-| Foreground | White | Paper | Sand | Navy (darkest stop) |
-|---|---|---|---|---|
-| `--text` | 16.9 | 15.5 | 13.8 | — |
-| `--text-2` | 7.0 | 6.4 | 5.7 | — |
-| `--text-3` | 5.8 | 5.3 | 4.7 | — |
-| `--accent-text` | 7.0 | 6.5 | 5.8 | — |
-| `--gold-text` | 5.9 | 5.4 | 4.9 | — |
-| `--accent` (as text) | 4.8 | 4.4 ⚠ | 3.9 ⚠ | — |
-| `--on-navy` / `--on-navy-2` | — | — | — | 15.2 / 9.1 |
-| `--on-navy-accent` / `--success-bright` / `--gold-bright` | — | — | — | 8.2 / 8.3 / 9.3 |
+## Page
 
-Rule: blue text under 18px uses `--accent-text`, not `--accent`.
+Order and backgrounds: header (white) → hero (**royal**) → clients (white) → POS (mist)
+→ prices (**aqua**) → steps (white) → FAQ (white, hairline above) → contact (**royal**) →
+footer (white).
 
-## Surfaces and page rhythm
+- Content width 1120px (`.wrap`), 24px gutters, 20px under 600px.
+- Two columns from 900px: copy and image (POS), copy and receipt (prices), sticky title
+  and list (steps, FAQ), copy and form (contact).
+- The hero is a flat royal field. It shows the dashboard at actual size and the edge of
+  the screen crops it (from 1180px). Under that it stacks and the screenshot fits the
+  width. The screenshot is a sheet like the ones in the app: 2px navy outline, 10px
+  radius and a hard `--slate` shadow down and to the left (6–12px, no blur) that peeks
+  out like the back sheet of the logo.
+- The POS image is the payment dialog alone, on a transparent background, with the
+  dialog's own outline and slate shadow baked in, so `.pos-shot` adds no frame.
+- Screenshots are captures of the real app and POS (dev server, fake session, mocked
+  API data), so they always show the current look. Retake them when the app's UI changes
+  (`assets-src/fp-dashboard.png`, `fp-pos-venta.png`, `fp-pos-cobro.png`), then
+  `npm run optimize:img`. `fp-pos-venta` is generated but not used on the page.
+- Clients are a plain grid: 2, 3 or 6 columns. No carousel.
 
-Three band classes, alternated strictly so no two neighbors share a color:
+## Components
 
-```css
-.band-paper { background: var(--bg); }
-.band-sand  { background: var(--bg-sand); }
-.band-navy  { background: var(--navy-grad); color: var(--on-navy); }
-```
-
-Landing order: **navy** (hero) → paper → sand → **navy** (process) → paper →
-sand → paper → sand → **navy** (CTA) → paper (footer).
-
-- Cards are always `--surface` (white) with `--border` and `--sh-sm`; they read
-  best on sand.
-- On navy: titles `--on-navy`, body `--on-navy-2`, eyebrows `--gold-bright`,
-  icons `--on-navy-accent`, success `--success-bright`. Inner tiles use
-  `rgba(255,255,255,.08)` fills with a `rgba(255,255,255,.16)` hairline.
-- The navy hero gets a faint dot grid (`rgba(255,255,255,.07)`, 26px) masked
-  toward the bottom, plus a blue glow top-right and a green glow bottom-left.
-
-## Component recipes
-
-- **Eyebrow** — 12px / 700 / `0.14em` uppercase, `--gold-text` (on navy:
-  `--gold-bright`), with a 22px rule before it outside centered headers.
-- **Primary button** — blue vertical gradient (`#3a7ee6 → --accent →
-  --accent-active`), inset top highlight; on navy add
-  `0 10px 28px rgba(42,111,219,.45)` glow.
-- **Secondary button** — light: white + `--border-strong`, hover border `--accent`.
-  On navy: `.btn-outline-light` (`rgba(255,255,255,.1)` + `.28` border).
-- **Announcement pill** (on navy) — translucent white pill containing a
-  `--success-bright` "NUEVO" tag with navy text and a trailing arrow. It's a link.
-- **Highlight flag** ("Más popular") — `--gold-bright` background, `--navy` text.
-- **Numbered markers** — light sections: navy circle, white number. Navy
-  sections: translucent tile with `--on-navy-accent` number; the final/done step
-  is `--success-bright` with a check icon and spans the full row.
-- **Hero hierarchy** — max two CTAs (primary + secondary); secondary links move
-  into the pill or the nav.
+- **Buttons.** `.btn-solid` (navy, white text) on light surfaces, `.btn-teal`
+  (turquoise, navy text) on royal. 54px high, 6px radius, 700. No shadow or gradient;
+  hover only changes the color. In the header: `.header-wa`, 42px, navy. In the hero the
+  main button is `.btn-teal`.
+- **Links.** `.link`: 600, navy, 2px turquoise underline.
+- **Focus.** 3px navy ring with 3px offset (white on royal: the hero and the contact band).
+- **Receipt** (`.receipt`). White, square top, torn bottom edge (an inline SVG tooth row
+  that matches the logo's receipt edge). Header with the icon and wordmark, lines with
+  dotted leaders and the amount at the right, a dashed rule before the monthly lines,
+  and a solid rule before the footer line. Under 480px the dotted leaders go away and
+  "/ mes" moves under the amount. The amount is one text node (`RD$ 2,000`).
+- **Steps.** An `<ol>`; the number is a CSS counter set in the title face.
+- **FAQ.** Native `<details>`; "+" turns into "−" when open. Every question is also in
+  the `FAQPage` JSON-LD, built from the same `FAQS` list in `src/data.ts`.
+- **Form fields.** 52px, 1.5px `#7a8b9c` border (3.5:1), navy text, labels above.
 
 ## Motion
 
-Implemented in `src/motion.ts` + the "Motion & micro-interactions" block of
-`src/styles.css`. No dependencies.
+None. The only transitions are hover color changes (.15s). Anchor links scroll smoothly
+(off with `prefers-reduced-motion`). The blog's post cards still fade in as they scroll
+into view (`useScrollReveal`).
 
-- **Scroll reveal**: opacity 0 → 1 and `translate: 0 24px → none`, 0.7s
-  `--ease-out`, siblings staggered 80ms (capped at 5).
-- **Entrances** use the individual `translate` / `scale` properties so they never
-  fight hover transforms.
-- **Hover**: cards lift 3–4px with `--sh-lg`; icon tiles scale 1.1 and rotate −6°
-  with `--ease-spring`; trailing arrows nudge 4px; primary buttons get a light
-  sweep.
-- **Hover effects only on hover-capable devices** (`@media (hover: none)` resets
-  them). Pointer tilt only for `(hover: hover) and (pointer: fine)`.
-- **Reduced motion**: `prefers-reduced-motion: reduce` disables all of it, and
-  content is never hidden without JS.
+## Contrast (WCAG 2.2)
+
+| Foreground | Background | Ratio |
+|---|---|---|
+| Navy | White / Mist / Aqua / Turquoise | 15.2 / 13.6 / 8.8 / 6.0 |
+| `--ink-2` | White / Mist | 7.1 / 6.4 |
+| White | Navy / Royal | 15.2 / 6.7 |
+| `--on-royal-2` (`#e3e9f7`) | Royal | 5.5 |
+| `--gold-bright` (`#f0c46e`) | Royal | 4.1 (large text only) |
+| Turquoise button edge | Royal | 2.6 (the label inside is navy on turquoise, 6.0) |
+| Turquoise or gold as text | White | 2.5 (never) |
+| Input border (`#7a8b9c`) | White | 3.5 |
+
+## Legacy theme (blog, 404)
+
+The earlier warm/blue theme is still in `:root` and drives the blog, the 404 and the
+unused `Testimonios` / `ValueProps` components: `--accent*` (blue), `--bg` (paper),
+`--bg-sand`, `--surface*`, `--border*`, `--text*`, `--gold-text` / `-soft` / `-bright`
+and the semantic colors, plus `.btn-primary`, `.btn-ghost`, `.eyebrow` and the blog
+classes. Blog links, chips and buttons are therefore still blue. To bring them in line
+with the home page, remap `--accent*` in `:root` to navy and turquoise.
+
+| Foreground | White | Paper | Sand |
+|---|---|---|---|
+| `--text` | 16.9 | 15.5 | 13.8 |
+| `--text-2` | 7.0 | 6.4 | 5.7 |
+| `--text-3` | 5.8 | 5.3 | 4.7 |
+| `--accent-text` | 7.0 | 6.5 | 5.8 |
+| `--gold-text` | 5.9 | 5.4 | 4.9 |
+| `--accent` (as text) | 4.8 | 4.4 ⚠ | 3.9 ⚠ |
+
+Rule: blue text under 18px uses `--accent-text`, not `--accent`.

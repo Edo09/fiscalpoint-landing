@@ -119,7 +119,7 @@ function organization(): JsonLdNode {
     logo: { '@type': 'ImageObject', url: LOGO, width: 512, height: 512 },
     image: OG_DEFAULT,
     description: DESCRIPTION,
-    slogan: 'Factura electrónica sin dolores de cabeza.',
+    slogan: 'Emite tus e-CF y cumple con la DGII.',
     email: EMAIL,
     telephone: TELEPHONE,
     knowsLanguage: ['es', 'es-DO'],
