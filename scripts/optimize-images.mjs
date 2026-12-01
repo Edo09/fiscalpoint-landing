@@ -6,7 +6,13 @@
 //   assets-src/fp-icon.svg / fp-icon-small.svg   invoice mark
 //   assets-src/fp-logo.svg   compact horizontal lockup
 //   assets-src/fp-dashboard.png 1348x595 app screenshot
-//   assets-src/fp-pos-venta.png / fp-pos-cobro.png  ~1910x910 POS screenshots
+//   assets-src/fp-pos-venta.png 1907x907 POS screenshot
+//   assets-src/fp-pos-cobro.png the POS payment dialog alone, on a transparent
+//     background and with its hard slate "sheet behind" shadow (653x691)
+//
+// The three screenshots are captures of the real app and POS (dev server) with a
+// fake session and mocked API data, so they carry the current look; retake them
+// when the app's UI changes.
 //
 // The logo sources are a compact vector adaptation of the supplied reference.
 
@@ -125,16 +131,14 @@ async function run() {
     .webp({ quality: 80 })
     .toFile(join(assets, 'fp-pos-venta.webp'))
 
-  // Checkout: crop to just the payment modal so it stays legible when overlaid.
+  // Checkout: the source is already just the payment dialog on a transparent
+  // background (its own outline and shadow included), so it only needs encoding.
   const POS_COBRO = join(src, 'fp-pos-cobro.png')
-  const cobroCrop = { left: 632, top: 156, width: 638, height: 608 }
   await sharp(POS_COBRO)
-    .extract(cobroCrop)
     .png({ compressionLevel: 9, quality: 82 })
     .toFile(join(assets, 'fp-pos-cobro-opt.png'))
   await sharp(POS_COBRO)
-    .extract(cobroCrop)
-    .webp({ quality: 82 })
+    .webp({ quality: 82, alphaQuality: 100 })
     .toFile(join(assets, 'fp-pos-cobro.webp'))
 
   console.log('✓ optimized images generated in public/')
