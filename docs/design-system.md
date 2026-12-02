@@ -99,7 +99,10 @@ dialog sit on white.
 - Clients are a plain grid: 2, 3 or 6 columns, each logo a white tile with a 3px back-sheet. No carousel.
 - The blog sits on the desk: breadcrumbs, a title, category chips and a grid of text sheets. A post is
   one white sheet (max 820px) on the desk, with its related posts below it at the full page width.
-- The 404 is one sheet on the desk.
+- The 404 is one sheet on the desk. `scripts/prerender.mjs` also writes it to `dist/404.html` (noindex, no
+  canonical, absolute asset URLs), which Vercel serves with a 404 status for any path that matches no file, at any
+  depth; without that file a wrong URL got Vercel's own black page. It stays out of the sitemap and of
+  `getRoutes()`, and `scripts/check-landing.mjs` checks it.
 
 ## Components
 
@@ -119,7 +122,10 @@ dialog sit on white.
   drop-shadow that follows the edge. Header with the icon and wordmark, lines with dotted
   leaders and the amount at the right, a dashed rule before the monthly lines, and a solid rule
   before the footer line. Under 480px the dotted leaders go away and "/ mes" moves under the amount.
-  The amount is one text node (`RD$ 2,000`).
+  The amount is one text node (`RD$ 2,000`). A receipt reads as "pay every line", so the two monthly
+  plans (Web App, Integración API) are marked as alternatives: the dashed rule carries "Cada mes" and a
+  filled navy stamp "Elige una", and a bordered "o" (`.receipt-or`) sits between the two lines. The price
+  copy says the same ("eliges una mensualidad"). `scripts/check-landing.mjs` keeps all three.
 - **Steps.** An `<ol>`; the number is a CSS counter set in the title face.
 - **FAQ.** Native `<details>`; "+" turns into "−" when open. Every question is also in
   the `FAQPage` JSON-LD, built from the same `FAQS` list in `src/data.ts`.
@@ -154,7 +160,8 @@ with `prefers-reduced-motion`). There are no entrance animations.
 - `npm run check:style` (`scripts/check-style.mjs`): no gradients, no blurred shadows, no unread or
   dangling tokens, none of the old blue, royal or aqua values, no scroll reveal, and the contrast pairs
   above. Its parsers are unit-tested (`scripts/check-style.test.mjs`, run by `npm test`).
-- `scripts/check-landing.mjs`: the prerendered home (sections, prices, steps, FAQ, JSON-LD, contact).
+- `scripts/check-landing.mjs`: the prerendered home (sections, prices and their "choose one" cue, steps,
+  FAQ, JSON-LD, contact) and the 404 page (`dist/404.html`).
 - `scripts/check-blog.mjs`: the prerendered blog pages (text cards, one `<h1>`, `e-CF` unbroken, no cover
   on a post and no image preload, `og:image` and the JSON-LD image kept).
 - `npm run verify` builds, prerenders and runs all three.

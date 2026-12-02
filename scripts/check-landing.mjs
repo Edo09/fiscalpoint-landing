@@ -1,4 +1,5 @@
-// Assertions on the prerendered home page (dist/index.html). Run after `npm run verify`'s build:
+// Assertions on the prerendered home page (dist/index.html) and the 404 page (dist/404.html). Run after
+// `npm run verify`'s build:
 //   node scripts/check-landing.mjs
 import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -36,6 +37,13 @@ assert.equal((html.match(/>RD\$ 2,000</g) ?? []).length, 2, 'plan amounts RD$ 2,
 assert.equal((html.match(/>RD\$ 1,500</g) ?? []).length, 1, 'plan amount RD$ 1,500 ×1 (API)')
 assert.ok(section('planes').includes('Sin límite de e-CF'), 'prices say there is no e-CF limit')
 
+// The two monthly lines are alternatives, not a sum. People read a receipt as "pay every line", so the monthly part says
+// to choose one and an "o" divider sits between the Web App and API lines.
+const planes = section('planes')
+assert.ok(planes.includes('>Elige una<'), 'the monthly part says to choose one')
+assert.ok(/Web App[\s\S]*?class="receipt-or"[\s\S]*?Integración API/.test(planes), 'an "o" divider sits between the Web App and API lines')
+assert.ok(planes.includes('eliges una mensualidad'), 'the price copy says you pick one monthly plan')
+
 // Steps: a real ordered list.
 assert.ok(/<ol class="steps-list">(?:[\s\S]*?<li>){4}/.test(section('proceso')), 'four steps in an <ol>')
 
@@ -63,5 +71,21 @@ assert.ok(!/<link rel="preload" as="image"/.test(html), 'no image preload is lef
 // Contact: WhatsApp is the main call to action; the form keeps its honeypot.
 assert.ok(html.includes('href="https://wa.me/18494011017"'), 'WhatsApp link is present')
 assert.ok(section('contacto').includes('name="_honey"'), 'contact form has its honeypot')
+
+// The 404 page is prerendered to dist/404.html: static hosts (Vercel) serve it, with a 404 status, for any path that
+// matches no file. Without it a wrong URL gets the host's own black page instead of the site's. It is the app's
+// NotFound page (the client hydrates the same markup at any URL), noindex, and its asset URLs are absolute so it
+// works at any depth (/a/b/c).
+assert.ok(existsSync('dist/404.html'), 'dist/404.html exists (hosts serve it for unknown paths)')
+const nf = readFileSync('dist/404.html', 'utf8')
+assert.ok(/<h1[^>]*>Página no encontrada<\/h1>/.test(nf), '404.html shows the not-found page')
+assert.ok(nf.includes('<title>Página no encontrada | FiscalPoint</title>'), '404.html has its own title')
+assert.ok(/<meta name="robots" content="noindex/.test(nf), '404.html is noindex')
+assert.ok(!/rel="canonical"/.test(nf), '404.html has no canonical link')
+assert.ok(!readFileSync('dist/sitemap.xml', 'utf8').includes('404'), 'the sitemap does not list the 404 page')
+assert.ok(/<link rel="stylesheet"[^>]*href="\/assets\/index-[\w-]+\.css"/.test(nf), '404.html links the site stylesheet')
+const nfUrls = [...nf.matchAll(/<(?:link|script|img)\b[^>]*?\b(?:href|src)="([^"]+)"/g)].map((m) => m[1])
+assert.ok(nfUrls.some((u) => u.endsWith('.js')), '404.html loads the site script')
+for (const u of nfUrls) assert.ok(/^(\/|https?:\/\/)/.test(u), `404.html URL is absolute, so it works at any depth: ${u}`)
 
 console.log('✓ landing checks passed')

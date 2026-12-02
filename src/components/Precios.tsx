@@ -29,7 +29,7 @@ export default function Precios() {
       <div className="wrap prices-grid">
         <div className="prices-copy">
           <h2 id="precios-title" className="display display-2">Precios</h2>
-          <p>Pagas la certificación una vez y una mensualidad según cómo factures.</p>
+          <p>Pagas la certificación una vez y eliges una mensualidad: Web App o Integración API, según cómo factures.</p>
           <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={20} />
             Escríbenos por WhatsApp
@@ -42,8 +42,13 @@ export default function Precios() {
             <span className="brand-word">Fiscal<b>Point</b></span>
           </div>
           <Line name="Certificación DGII" note="Pago único" price="RD$ 2,000" />
-          <p className="receipt-sep">Cada mes</p>
+          {/* A receipt reads as "pay every line", so the two monthly plans say they are alternatives */}
+          <div className="receipt-sep">
+            <span>Cada mes</span>
+            <span className="stamp">Elige una</span>
+          </div>
           <Line name="Web App" note="Factura y gestiona en la nube" price="RD$ 2,000" per="/ mes" />
+          <p className="receipt-or"><span>o</span></p>
           <Line name="Integración API" note="Conecta tu ERP, POS o contabilidad" price="RD$ 1,500" per="/ mes" />
           <p className="receipt-foot">Sin límite de e-CF</p>
         </div>

@@ -95,8 +95,13 @@
 .price { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.015em; }
 .line-price small { margin-left: 5px; font-size: .9375rem; font-weight: 500; color: var(--ink-2); }
 .line-note { grid-column: 1 / -1; margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: var(--ink-2); }
-.receipt-sep { margin-top: 28px; padding-top: 18px; border-top: 2px dashed rgba(22, 36, 74, .28); font-size: .9375rem; color: var(--ink-2); }
-.receipt-sep + .line { padding-top: 14px; }
+.receipt-sep { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 2px dashed rgba(22, 36, 74, .28); font-size: .9375rem; color: var(--ink-2); }
+/* Las dos mensualidades son alternativas, no se suman: "Elige una" en un sello lleno y una "o" entre ellas */
+.receipt-sep .stamp { background: var(--navy); border-color: var(--navy); color: #fff; }
+.receipt-or { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 1.0625rem; font-weight: 800; line-height: 1.2; color: var(--navy); }
+.receipt-or::before, .receipt-or::after { content: ""; flex: 1; border-top: 2px dashed rgba(22, 36, 74, .28); }
+.receipt-or span { padding: 1px 14px 2px; border: 1.5px solid var(--navy); border-radius: 4px; background: #fff; }
+.receipt-sep + .line, .receipt-or + .line { padding-top: 14px; }
 .receipt-foot { margin-top: 28px; padding-top: 18px; border-top: 2px solid var(--navy); font-size: 1.125rem; font-weight: 700; }
 @media (min-width: 900px) {
   .prices-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); gap: 72px; }
