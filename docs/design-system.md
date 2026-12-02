@@ -80,16 +80,22 @@ dialog sit on white.
 - Content width 1120px (`.wrap`), 24px gutters, 20px under 600px.
 - Two columns from 900px: copy and image (POS), copy and receipt (prices), sticky title
   and list (steps, FAQ), copy and form (contact).
-- The hero shows the dashboard at actual size and the edge of the screen crops it (from
-  1180px). Under that it stacks and the screenshot fits the width. The screenshot is a sheet
-  like the ones in the app: 2px navy outline, 10px radius and a hard `--slate` shadow down and to
-  the left (6–12px, no blur) that peeks out like the back sheet of the logo.
+- The hero is copy and a picture, and the picture is not a screenshot. `HeroVisual.tsx` draws a
+  simplified app window as an inline SVG: a four-item menu, a search, the turquoise key, two receipt
+  indicators and a bar chart. It is deliberately not the real dashboard (fewer options, fewer cards),
+  so it shows what the program is without showing all of it. It is built from the site's own parts
+  (navy outline, `--slate` back-sheet, torn-edge receipts, the key) and the page font, so it scales
+  sharp and needs no image request. It is `role="img"` with a `<title>`, and every number in it is a
+  demo one (RD$ 2,950.00, 1 e-CF), never a client's. Side by side with the copy from 1060px (copy
+  34rem, picture 520px at the content width), stacked below that (copy on top, picture under it,
+  560px at most). When the app's look changes, redraw it by hand to match. `scripts/check-landing.mjs`
+  asserts the inline SVG and that the page neither links nor preloads the dashboard capture.
 - The POS image is the payment dialog alone, on a transparent background, with the
   dialog's own outline and slate shadow baked in, so `.pos-shot` adds no frame.
-- Screenshots are captures of the real app and POS (dev server, fake session, mocked
-  API data), so they always show the current look. Retake them when the app's UI changes
-  (`assets-src/fp-dashboard.png`, `fp-pos-venta.png`, `fp-pos-cobro.png`), then
-  `npm run optimize:img`. `fp-pos-venta` is generated but not used on the page.
+- The POS screenshots are captures of the real app and POS (dev server, fake session, mocked
+  API data), so they show the look of the day. Retake them when the app's UI changes
+  (`assets-src/fp-pos-cobro.png`), then `npm run optimize:img`. `fp-pos-venta` and `fp-dashboard`
+  are generated but not used on the page any more (the hero draws its own picture).
 - Clients are a plain grid: 2, 3 or 6 columns, each logo a white tile with a 3px back-sheet. No carousel.
 - The blog sits on the desk: breadcrumbs, a title, category chips and a grid of text sheets. A post is
   one white sheet (max 820px) on the desk, with its related posts below it at the full page width.

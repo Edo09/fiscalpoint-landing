@@ -26,17 +26,31 @@
 .hero-grid { display: grid; gap: 44px; align-items: center; }
 .hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1; letter-spacing: -0.028em; }
 .hero .lead { margin-top: 24px; }
-/* El panel es una hoja con su hoja de atrás asomando, como en el logo y en la app: contorno navy y una sombra dura, sin desenfoque */
-.hero-shot { --lift: clamp(6px, 1.2vw, 12px); min-width: 0; margin: 0; }
-.hero-shot img { display: block; width: 100%; height: auto; border: 2px solid var(--navy); border-radius: 10px; box-shadow: calc(var(--lift) * -1) var(--lift) 0 var(--slate); }
-@media (min-width: 1180px) {
+/* La imagen del hero no es una captura de la app: es una vista simplificada (HeroVisual.tsx), un SVG en línea hecho con las piezas del sitio. Cabe entera en cualquier ancho */
+.hero-shot { min-width: 0; margin: 0; }
+.hv { display: block; width: 100%; max-width: 35rem; height: auto; }
+.hv text { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.hv-paper { fill: #fff; stroke: var(--navy); stroke-width: 2; stroke-linejoin: miter; }
+.hv-back { fill: var(--slate); }
+.hv-frame { fill: var(--navy); stroke: var(--navy); stroke-width: 2; }
+.hv-desk { fill: var(--desk); }
+.hv-tile { fill: #fff; }
+.hv-glass { fill: #fff; fill-opacity: .1; stroke: #fff; stroke-opacity: .3; stroke-width: 1.5; }
+.hv-key { fill: var(--turquoise); }
+.hv-side { fill: #fff; fill-opacity: .88; }
+.hv-faint { fill: #fff; fill-opacity: .7; }
+.hv-ink { fill: var(--navy); }
+.hv-mute { fill: var(--ink-2); }
+.hv-bar { fill: var(--turquoise); }
+.hv-rule { fill: none; stroke: var(--navy); stroke-width: 2; }
+.hv-bar.hv-thin { stroke: var(--navy); }
+.hv-thin { stroke-width: 1.5; }
+.hv-ico { fill: none; stroke: #fff; stroke-opacity: .88; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.hv-ico-on { stroke: var(--navy); stroke-opacity: 1; }
+.hv-ico-faint { stroke-opacity: .7; }
+@media (min-width: 1060px) {
   .hero-grid { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); column-gap: 56px; }
-  /* El panel se muestra a tamaño real (1280 de imagen más 2px de contorno) y el borde de la pantalla lo recorta por la derecha */
-  .hero-shot img { width: 1282px; max-width: none; border-right: 0; border-radius: 10px 0 0 10px; }
-}
-/* En pantallas enormes el panel cabe entero: vuelve a cerrar el borde */
-@media (min-width: 2640px) {
-  .hero-shot img { width: 1284px; border-right: 2px solid var(--navy); border-radius: 10px; }
+  .hv { margin-left: auto; }
 }
 
 /* ---- Clientes ---- */

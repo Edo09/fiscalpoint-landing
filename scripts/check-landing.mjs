@@ -50,11 +50,15 @@ assert.equal(faq.mainEntity[1].acceptedAnswer.text, A)
 assert.ok(html.includes(`>${Q}<`), 'question is in the visible FAQ')
 assert.ok(html.split(A).length - 1 >= 2, 'answer appears in the page and in the JSON-LD')
 
-// The hero image is the one the <head> preloads.
-const preload = html.match(/<link rel="preload" as="image" href="([^"]+)"/)?.[1]
-assert.ok(preload, 'home preloads its hero image')
-assert.ok(html.includes(preload), 'preloaded hero image is used in the page')
-assert.ok(existsSync('dist' + preload), `${preload} is in dist`)
+// The hero picture is a simplified inline illustration, not a screenshot of the whole app: an <svg role="img">
+// with a title, and nothing preloads or links the dashboard screenshot.
+const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0]
+assert.ok(hero, 'home has a hero')
+// (The button's WhatsApp icon is also an <svg>, but decorative: aria-hidden, no role.)
+assert.ok(/<svg[^>]*role="img"[^>]*>/.test(hero), 'the hero picture is an inline <svg role="img">')
+assert.ok(/<svg[^>]*role="img"[^>]*>\s*<title[^>]*>[^<]+<\/title>/.test(hero), 'the hero picture has a <title>')
+assert.ok(!html.includes('fp-dashboard'), 'the page does not use the dashboard screenshot')
+assert.ok(!/<link rel="preload" as="image"/.test(html), 'no image preload is left on the home')
 
 // Contact: WhatsApp is the main call to action; the form keeps its honeypot.
 assert.ok(html.includes('href="https://wa.me/18494011017"'), 'WhatsApp link is present')

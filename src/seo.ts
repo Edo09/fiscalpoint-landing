@@ -52,7 +52,6 @@ interface PageOpts {
   ogType?: 'website' | 'article'
   image?: string
   imageAlt?: string
-  preloadImage?: string
   articleMeta?: { published?: string; modified?: string; author?: string; section?: string }
   jsonld?: JsonLdNode[]
 }
@@ -91,10 +90,6 @@ function page(o: PageOpts): string {
     if (a.modified) lines.push(`  <meta property="article:modified_time" content="${esc(a.modified)}" />`)
     if (a.author) lines.push(`  <meta property="article:author" content="${esc(a.author)}" />`)
     if (a.section) lines.push(`  <meta property="article:section" content="${esc(a.section)}" />`)
-  }
-  if (o.preloadImage) {
-    const type = o.preloadImage.endsWith('.webp') ? ' type="image/webp"' : ''
-    lines.push(`  <link rel="preload" as="image" href="${esc(o.preloadImage)}"${type} fetchpriority="high" />`)
   }
   for (const node of o.jsonld || []) lines.push(jsonLdScript(node))
   return lines.join('\n')
@@ -245,7 +240,6 @@ export function buildHead(url: string): string {
       title: HOME_TITLE,
       description: HOME_DESC,
       canonical: `${SITE_URL}/`,
-      preloadImage: '/assets/fp-dashboard.webp',
       jsonld: [homeGraph()],
     })
   }

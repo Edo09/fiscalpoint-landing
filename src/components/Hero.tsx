@@ -1,4 +1,5 @@
 import { WhatsAppIcon } from './icons'
+import HeroVisual from './HeroVisual'
 import { WHATSAPP_URL } from '../data'
 
 export default function Hero() {
@@ -20,16 +21,7 @@ export default function Hero() {
         </div>
 
         <figure className="hero-shot">
-          <picture>
-            <source srcSet="/assets/fp-dashboard.webp" type="image/webp" />
-            <img
-              src="/assets/fp-dashboard-opt.png"
-              alt="Panel de FiscalPoint para emitir y consultar facturas electrónicas e-CF ante la DGII"
-              width={1280}
-              height={565}
-              decoding="async"
-            />
-          </picture>
+          <HeroVisual />
         </figure>
       </div>
     </section>
