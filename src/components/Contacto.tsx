@@ -41,7 +41,7 @@ function ContactForm() {
         <div className="form form-ok">
           <h3>Listo.</h3>
           <p>Recibimos tus datos y te escribimos pronto. ¿Tienes prisa? Escríbenos por WhatsApp.</p>
-          <a className="btn-solid" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={20} />
             Abrir WhatsApp
           </a>
@@ -75,7 +75,7 @@ function ContactForm() {
               No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.
             </p>
           )}
-          <button className="btn-solid" type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+          <button className="btn btn-primary" type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
             {status === 'sending' ? 'Enviando…' : 'Enviar'}
           </button>
         </form>
@@ -91,7 +91,7 @@ export default function Contacto() {
         <div className="contact-copy">
           <h2 id="contacto-title" className="display display-2">Agenda una evaluación de 30 minutos.</h2>
           <p>Sin compromiso.</p>
-          <a className="btn-teal" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={20} />
             Escríbenos por WhatsApp
           </a>

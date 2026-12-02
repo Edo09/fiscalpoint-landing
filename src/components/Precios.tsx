@@ -30,7 +30,7 @@ export default function Precios() {
         <div className="prices-copy">
           <h2 id="precios-title" className="display display-2">Precios</h2>
           <p>Pagas la certificación una vez y una mensualidad según cómo factures.</p>
-          <a className="btn-solid" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={20} />
             Escríbenos por WhatsApp
           </a>

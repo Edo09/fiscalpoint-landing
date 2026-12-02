@@ -16,23 +16,16 @@
 .display-2 { font-size: clamp(2.125rem, 4vw, 3.25rem); }
 .lead { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; color: var(--ink-2); max-width: 31em; }
 
-/* Botones y enlaces */
-.btn-solid, .btn-teal { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border: 0; border-radius: 6px; font-family: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; transition: background .15s; }
-.btn-solid { background: var(--navy); color: #fff; }
-.btn-solid:hover { background: #0d1833; }
-.btn-teal { background: var(--turquoise); color: var(--navy); }
-.btn-teal:hover { background: #3cc6d1; }
+/* Enlaces (los botones son las teclas de styles.css) */
 .link { font-weight: 600; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: var(--turquoise); }
 .link:hover { text-decoration-color: var(--navy); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
 
 /* ---- Hero ---- */
-.hero { --focus: #fff; overflow: clip; padding-block: clamp(36px, 6vw, 80px) clamp(48px, 7vw, 88px); background: var(--royal); color: #fff; }
+.hero { overflow: clip; padding-block: clamp(36px, 6vw, 80px) clamp(48px, 7vw, 88px); background: var(--desk); color: var(--navy); }
 .hero-grid { display: grid; gap: 44px; align-items: center; }
-.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1; letter-spacing: -0.028em; color: #fff; }
-.hero .lead { margin-top: 24px; color: var(--on-royal-2); }
-.hero .link { color: #fff; }
-.hero .link:hover { text-decoration-color: #fff; }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1; letter-spacing: -0.028em; }
+.hero .lead { margin-top: 24px; }
 /* El panel es una hoja con su hoja de atrás asomando, como en el logo y en la app: contorno navy y una sombra dura, sin desenfoque */
 .hero-shot { --lift: clamp(6px, 1.2vw, 12px); min-width: 0; margin: 0; }
 .hero-shot img { display: block; width: 100%; height: auto; border: 2px solid var(--navy); border-radius: 10px; box-shadow: calc(var(--lift) * -1) var(--lift) 0 var(--slate); }
@@ -47,36 +40,37 @@
 }
 
 /* ---- Clientes ---- */
-.clients { padding-block: clamp(44px, 6vw, 72px) clamp(56px, 8vw, 96px); background: #fff; }
+.clients { padding-block: clamp(44px, 6vw, 72px) clamp(56px, 8vw, 96px); background: var(--desk); }
 .clients h2 { margin-bottom: 20px; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2); }
 .clients-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.clients-grid li { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.clients-grid li { --back: 3px; overflow: hidden; }
 .clients-grid img { display: block; width: 100%; height: auto; }
 @media (min-width: 600px) { .clients-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .clients-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; } }
 
 /* ---- POS ---- */
-.pos { padding-block: var(--section-pad); background: var(--mist); }
+.pos { padding-block: var(--section-pad); background: #fff; }
 .anchor { display: block; height: 0; scroll-margin-top: 76px; }
 .pos-grid { display: grid; gap: 40px; align-items: center; }
 /* La imagen es el diálogo de cobro sobre fondo transparente, con su propio contorno y su hoja de atrás */
 .pos-shot { width: min(100%, 30rem); margin: 0; justify-self: center; }
 .pos-shot img { display: block; width: 100%; height: auto; }
 .pos-copy p { margin-top: 20px; font-size: 1.1875rem; line-height: 1.5; color: var(--ink-2); max-width: 24em; }
-.pos-copy .btn-solid { margin-top: 30px; }
+.pos-copy .btn { margin-top: 30px; }
 @media (min-width: 900px) {
   .pos-grid { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: 80px; }
   .pos-shot { justify-self: start; }
 }
 
 /* ---- Precios: la lista de precios es un recibo, con el borde rasgado del logo ---- */
-.prices { padding-block: var(--section-pad); background: var(--aqua); color: var(--navy); }
+.prices { padding-block: var(--section-pad); background: var(--desk); color: var(--navy); }
 .prices-grid { display: grid; gap: 56px; align-items: center; }
 .prices-copy p { margin-top: 20px; font-size: 1.1875rem; font-weight: 500; line-height: 1.5; max-width: 20em; }
-.prices-copy .btn-solid { margin-top: 32px; }
+.prices-copy .btn { margin-top: 32px; }
 
-.receipt { position: relative; width: 100%; max-width: 31rem; margin-bottom: 12px; padding: 28px clamp(22px, 4vw, 38px) 34px; justify-self: center; background: #fff; color: var(--navy); }
-.receipt::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 0h24L12 12z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 50% 0 / 24px 12px; }
+.receipt { position: relative; width: 100%; max-width: 31rem; margin-bottom: 12px; padding: 28px clamp(22px, 4vw, 38px) 34px; justify-self: center; background: #fff; color: var(--navy);
+  border: 1.5px solid var(--navy); border-bottom: 0; border-radius: 8px 8px 0 0; filter: drop-shadow(5px 5px 0 var(--slate)); }
+.receipt::after { content: ""; position: absolute; left: -1.5px; right: -1.5px; top: 100%; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 0 12 11 24 0' fill='%23fff' stroke='%2316244a' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0 / 24px 12px round no-repeat; }
 .receipt-brand { display: flex; align-items: center; gap: 6px; padding-bottom: 18px; border-bottom: 2px solid var(--navy); }
 .receipt-brand img { display: block; width: 40px; height: 40px; }
 .receipt-brand .brand-word { font-size: 1.375rem; }
@@ -129,28 +123,27 @@
 .qa p { max-width: 40em; padding: 0 3rem 26px 0; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-2); }
 
 /* ---- Contacto ---- */
-.contact { --focus: #fff; padding-block: var(--section-pad); background: var(--royal); color: #fff; }
+.contact { padding-block: var(--section-pad); background: var(--desk); color: var(--navy); }
 .contact-grid { display: grid; gap: 52px; align-items: start; }
-.contact .display { color: #fff; }
-.contact-copy > p { margin-top: 18px; font-size: 1.1875rem; line-height: 1.5; color: var(--on-royal-2); }
-.contact-copy .btn-teal { margin-top: 30px; }
+.contact-copy > p { margin-top: 18px; font-size: 1.1875rem; line-height: 1.5; color: var(--ink-2); }
+.contact-copy .btn { margin-top: 30px; }
 .contact-lines { display: grid; gap: 6px; margin-top: 40px; }
-.contact-lines span { font-size: 1rem; color: var(--on-royal-2); }
-.contact-phone { font-size: clamp(1.875rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
-.contact-mail { margin-top: 10px; font-size: 1.125rem; color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: rgba(255, 255, 255, .4); overflow-wrap: anywhere; }
-.contact-mail:hover { text-decoration-color: var(--turquoise); }
+.contact-lines span { font-size: 1rem; color: var(--ink-2); }
+.contact-phone { font-size: clamp(1.875rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--navy); font-variant-numeric: tabular-nums; }
+.contact-mail { margin-top: 10px; font-size: 1.125rem; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--turquoise); overflow-wrap: anywhere; }
+.contact-mail:hover { text-decoration-color: var(--navy); }
 @media (min-width: 900px) {
   .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 80px; }
 }
 
-.form { display: grid; gap: 18px; padding: clamp(24px, 4vw, 36px); border-radius: 12px; background: #fff; color: var(--navy); --focus: var(--navy); }
+.form { --back: 6px; display: grid; gap: 18px; padding: clamp(24px, 4vw, 36px); color: var(--navy); }
 .form h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); }
 .field { display: grid; gap: 6px; }
 .field span { font-size: .9375rem; font-weight: 600; }
 .field small { font-weight: 400; color: var(--ink-2); }
 .field input { width: 100%; height: 52px; padding: 0 14px; font: inherit; font-size: 1.0625rem; color: var(--navy); background: #fff; border: 1.5px solid #7a8b9c; border-radius: 6px; }
 .field input:focus { border-color: var(--navy); }
-.form .btn-solid { width: 100%; }
+.form .btn { width: 100%; }
 .form-error { font-size: .9375rem; color: #b42318; }
 .form-ok { display: grid; gap: 14px; }
 .form-ok p { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }

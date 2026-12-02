@@ -3,6 +3,7 @@ import Shell from '../components/Shell'
 import Head from './Head'
 import Breadcrumbs from './Breadcrumbs'
 import PostCard from './PostCard'
+import NoBreak from './NoBreak'
 import { getPublished, getCategories } from '../content/posts'
 
 export default function BlogIndex() {
@@ -14,11 +15,10 @@ export default function BlogIndex() {
         title="Blog de facturación electrónica e-CF y DGII | FiscalPoint"
         description="Guías y respuestas sobre facturación electrónica, e-CF, certificación DGII y cumplimiento fiscal para empresas en República Dominicana."
       />
-      <section className="container blog-wrap">
+      <section className="wrap blog-wrap">
         <Breadcrumbs items={[{ name: 'Inicio', to: '/' }, { name: 'Blog' }]} />
         <header className="blog-head">
-          <span className="eyebrow">Blog</span>
-          <h1 className="blog-h1">Facturación electrónica e-CF, DGII y gestión</h1>
+          <h1 className="blog-h1"><NoBreak text="Facturación electrónica e-CF, DGII y gestión" /></h1>
           <p className="blog-lead">
             Guías prácticas para emitir e-CF, certificarte ante la DGII y digitalizar la facturación
             de tu empresa en República Dominicana.
@@ -37,8 +37,8 @@ export default function BlogIndex() {
         )}
 
         <div className="post-grid">
-          {posts.map((p, i) => (
-            <PostCard key={p.slug} post={p} eager={i === 0} />
+          {posts.map((p) => (
+            <PostCard key={p.slug} post={p} />
           ))}
         </div>
       </section>

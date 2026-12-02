@@ -24,7 +24,7 @@ export default function Nav() {
           <Link to="/blog">Blog</Link>
           <a href={APP_URL} target="_blank" rel="noopener noreferrer">Iniciar sesión</a>
         </nav>
-        <a className="header-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn-primary btn-sm" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon size={18} />
           WhatsApp
         </a>

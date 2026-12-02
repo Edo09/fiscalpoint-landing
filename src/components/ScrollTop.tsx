@@ -19,7 +19,7 @@ export default function ScrollTop() {
   return (
     <button
       type="button"
-      className={`scroll-top${visible ? ' is-visible' : ''}`}
+      className={`btn btn-secondary scroll-top${visible ? ' is-visible' : ''}`}
       onClick={toTop}
       aria-label="Volver arriba"
     >

@@ -4,15 +4,17 @@ import Shell from '../components/Shell'
 export default function NotFound() {
   return (
     <Shell>
-      <section className="container section" style={{ textAlign: 'center', maxWidth: 640 }}>
-        <span className="eyebrow" style={{ justifyContent: 'center' }}>Error 404</span>
-        <h1 className="section-title" style={{ marginTop: 12 }}>Página no encontrada</h1>
-        <p className="section-sub" style={{ marginLeft: 'auto', marginRight: 'auto' }}>
-          La página que buscas no existe o fue movida. Vuelve al inicio o explora el blog.
-        </p>
-        <div className="hero-actions" style={{ justifyContent: 'center', marginTop: 28 }}>
-          <Link className="btn btn-primary btn-lg" to="/">Ir al inicio</Link>
-          <Link className="btn btn-ghost btn-lg" to="/blog">Ver el blog</Link>
+      <section className="wrap notfound">
+        <div className="sheet">
+          <span className="stamp">Error 404</span>
+          <h1 className="display display-2">Página no encontrada</h1>
+          <p className="lead">
+            La página que buscas no existe o fue movida. Vuelve al inicio o explora el blog.
+          </p>
+          <div className="actions">
+            <Link className="btn btn-primary" to="/">Ir al inicio</Link>
+            <Link className="btn btn-secondary" to="/blog">Ver el blog</Link>
+          </div>
         </div>
       </section>
     </Shell>

@@ -24,6 +24,9 @@ Abre la URL que imprime Vite (por defecto `http://localhost:5173`).
 | `npm run build:client` | Build sólo del cliente (sin prerender), para depurar                       |
 | `npm run optimize:img` | Regenera favicons, logo e imágenes optimizadas desde `assets-src/`          |
 | `npm run preview`      | Sirve el build de `dist/` localmente                                        |
+| `npm run check:style`  | Reglas de diseño: sin degradados, sombras suaves ni azul; tokens y contraste |
+| `npm run verify`       | Build + prerender + `check-landing`, `check-blog` y `check-style`           |
+| `npm test`             | Pruebas del generador de recuadros y del guardián de estilos                |
 
 ### Build SEO (prerender)
 
@@ -44,8 +47,9 @@ fiscalpoint-app/
 │  ├─ components/        Una sección por archivo (Hero, Clientes, Pos, Precios, Pasos, Faq, Contacto) + Nav y Footer
 │  │  └─ icons.tsx       Íconos SVG (Lucide-style) tipados
 │  ├─ data.ts            Contenido y datos de contacto (un solo lugar)
-│  ├─ styles.css         Tokens, base, header/footer y blog
+│  ├─ styles.css         Tokens, base, teclas, hojas y header/footer
 │  ├─ home.css           Estilos de la home (docs/design-system.md)
+│  ├─ blog.css           Estilos del blog, los artículos y el 404
 │  ├─ App.tsx            Composición de la página
 │  └─ main.tsx           Punto de entrada
 └─ index.html
@@ -54,7 +58,7 @@ fiscalpoint-app/
 ## Personalizar
 
 - **Contenido / contacto:** edita `src/data.ts` (WhatsApp, teléfono, correo, pasos, FAQ, clientes). Los precios están en `src/components/Precios.tsx`.
-- **Colores y tipografía:** variables CSS en `:root` dentro de `src/styles.css`. La letra es Libre Franklin (`@fontsource-variable/libre-franklin`). Guía de diseño en `docs/design-system.md`.
+- **Colores y tipografía:** variables CSS en `:root` dentro de `src/styles.css`. La letra es Libre Franklin (`@fontsource-variable/libre-franklin`). Guía de diseño en `docs/design-system.md`; `npm run check:style` vigila sus reglas.
 - **Imágenes:** reemplaza los archivos en `public/assets/`.
 - **Formulario de demo:** `src/components/Contacto.tsx` → `handleSubmit` (conéctalo a tu backend o servicio de correo).
 

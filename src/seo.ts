@@ -297,7 +297,6 @@ export function buildHead(url: string): string {
         ogType: 'article',
         image: `${SITE_URL}${post.cover}`,
         imageAlt: post.coverAlt,
-        preloadImage: post.cover,
         articleMeta: {
           published: post.date,
           modified: post.updated,

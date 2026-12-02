@@ -23,7 +23,7 @@ export default function Pos() {
         <div className="pos-copy">
           <h2 id="pos-title" className="display display-2">FiscalPoint POS</h2>
           <p>Vende, cobra y factura desde la caja. Efectivo, tarjeta o transferencia, y crédito fiscal con RNC.</p>
-          <a className="btn-solid" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={20} />
             Pedir demo
           </a>

@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/libre-franklin'
 import './styles.css'
 import './home.css'
+import './blog.css'
 import App from './App'
 
 const root = document.getElementById('root')!

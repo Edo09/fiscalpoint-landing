@@ -11,7 +11,7 @@ export default function Hero() {
             Te acompañamos en la certificación y te damos la plataforma en la nube para facturar.
           </p>
           <div className="actions">
-            <a className="btn-teal" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={20} />
               Escríbenos por WhatsApp
             </a>

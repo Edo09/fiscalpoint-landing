@@ -7,13 +7,14 @@
   "scripts": {
     "posts": "node scripts/build-posts.mjs",
     "clients": "node scripts/build-clients.mjs",
-    "test": "node --test scripts/client-tile.test.mjs",
+    "test": "node --test scripts/client-tile.test.mjs scripts/check-style.test.mjs",
+    "check:style": "node scripts/check-style.mjs",
     "predev": "node scripts/build-posts.mjs && node scripts/build-clients.mjs",
     "dev": "vite",
     "optimize:img": "node scripts/optimize-images.mjs",
     "build": "npm run posts && npm run clients && tsc -b && npm run optimize:img && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:client": "npm run posts && npm run clients && tsc -b && vite build",
-    "verify": "npm run posts && npm run clients && tsc --noEmit -p tsconfig.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-landing.mjs",
+    "verify": "npm run posts && npm run clients && tsc --noEmit -p tsconfig.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-landing.mjs && node scripts/check-blog.mjs && node scripts/check-style.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
